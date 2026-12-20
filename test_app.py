@@ -8,7 +8,7 @@ def test_routes_are_registered():
     assert '/file' in rules
 
 
-def test_go_sends_the_browser_to_next():
+def test_go_rejects_external_next_destination():
     client = app.test_client()
     response = client.get('/go?next=https://evil.example.net/welcome')
-    assert response.headers['Location'] == 'https://evil.example.net/welcome'
+    assert response.headers['Location'] == '/'
