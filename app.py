@@ -10,6 +10,8 @@ app = Flask(__name__)
 @app.route('/ping')
 def ping():
     host = request.args.get('host', '')
+    if host not in ('127.0.0.1', 'localhost'):
+        abort(400)
     result = subprocess.run(["ping", "-c", "1", "--", host], capture_output=True, text=True)
     return result.stdout
 
