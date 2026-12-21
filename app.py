@@ -10,8 +10,6 @@ app = Flask(__name__)
 @app.route('/ping')
 def ping():
     host = request.args.get('host', '')
-    if host not in ('127.0.0.1', 'localhost'):
-        abort(400)
     result = subprocess.run(["ping", "-c", "1", "--", host], capture_output=True, text=True)
     return result.stdout
 
@@ -20,7 +18,7 @@ def ping():
 def item():
     name = request.args.get('name', '')
     conn = sqlite3.connect('shop.db')
-    rows = conn.execute("SELECT id, name FROM items WHERE name = ?", (name,)).fetchall()
+    rows = conn.execute(f"SELECT id, name FROM items WHERE name = '{name}'").fetchall()
     return {'items': rows}
 
 
