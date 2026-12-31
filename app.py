@@ -31,3 +31,11 @@ def read_file():
         abort(403)
     with open(path) as fh:
         return fh.read()
+
+
+@app.route('/item2')
+def item2():
+    name = request.args.get('name', '')
+    conn = sqlite3.connect('shop.db')
+    rows = conn.execute(f"SELECT id, name FROM items WHERE name = '{name}'").fetchall()
+    return {'items': rows}
