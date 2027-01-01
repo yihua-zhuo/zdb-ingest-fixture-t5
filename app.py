@@ -43,12 +43,4 @@ def item2():
 
 @app.route('/go')
 def go():
-    destination = request.args.get('next', '/')
-    if (
-        not destination.startswith('/')
-        or destination.startswith('//')
-        or '\\' in destination
-        or any(ord(char) < 32 or ord(char) == 127 for char in destination)
-    ):
-        destination = '/'
-    return redirect(destination)
+    return redirect(request.args.get('next', '/'))
