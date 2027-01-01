@@ -18,7 +18,7 @@ def ping():
 def item():
     name = request.args.get('name', '')
     conn = sqlite3.connect('shop.db')
-    rows = conn.execute(f"SELECT id, name FROM items WHERE name = '{name}'").fetchall()
+    rows = conn.execute("SELECT id, name FROM items WHERE name = ?", (name,)).fetchall()
     return {'items': rows}
 
 
@@ -37,10 +37,18 @@ def read_file():
 def item2():
     name = request.args.get('name', '')
     conn = sqlite3.connect('shop.db')
-    rows = conn.execute(f"SELECT id, name FROM items WHERE name = '{name}'").fetchall()
+    rows = conn.execute("SELECT id, name FROM items WHERE name = ?", (name,)).fetchall()
     return {'items': rows}
 
 
 @app.route('/go')
 def go():
-    return redirect(request.args.get('next', '/'))
+    destination = request.args.get('next', '/')
+    if (
+        not destination.startswith('/')
+        or destination.startswith('//')
+        or '\\' in destination
+        or any(ord(char) < 32 or ord(char) == 127 for char in destination)
+    ):
+        destination = '/'
+    return redirect(destination)
