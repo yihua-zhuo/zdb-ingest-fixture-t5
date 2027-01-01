@@ -38,3 +38,8 @@ def stock():
     conn = sqlite3.connect('shop.db')
     rows = conn.execute(f"SELECT id, count FROM stock WHERE shelf = '{shelf}'").fetchall()
     return {'stock': rows}
+
+
+@app.route('/health')
+def health():
+    return {'ok': True}
