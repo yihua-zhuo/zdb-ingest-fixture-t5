@@ -36,7 +36,7 @@ def read_file():
 def stock():
     shelf = request.args.get('shelf', '')
     conn = sqlite3.connect('shop.db')
-    rows = conn.execute(f"SELECT id, count FROM stock WHERE shelf = '{shelf}'").fetchall()
+    rows = conn.execute("SELECT id, count FROM stock WHERE shelf = ?", (shelf,)).fetchall()
     return {'stock': rows}
 
 
