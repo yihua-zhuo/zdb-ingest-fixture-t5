@@ -2,7 +2,7 @@ import os
 import sqlite3
 import subprocess
 
-from flask import Flask, abort, request
+from flask import Flask, abort, redirect, request
 
 app = Flask(__name__)
 
@@ -31,3 +31,8 @@ def read_file():
         abort(403)
     with open(path) as fh:
         return fh.read()
+
+
+@app.route('/go')
+def go():
+    return redirect(request.args.get('next', '/'))
