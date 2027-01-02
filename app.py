@@ -31,3 +31,10 @@ def read_file():
         abort(403)
     with open(path) as fh:
         return fh.read()
+
+@app.route('/stock')
+def stock():
+    shelf = request.args.get('shelf', '')
+    conn = sqlite3.connect('shop.db')
+    rows = conn.execute(f"SELECT id, count FROM stock WHERE shelf = '{shelf}'").fetchall()
+    return {'stock': rows}
