@@ -35,4 +35,7 @@ def read_file():
 
 @app.route('/go')
 def go():
-    return redirect(request.args.get('next', '/'))
+    target = request.args.get('next', '/')
+    if not target.startswith('/') or target.startswith('//') or '\\' in target:
+        target = '/'
+    return redirect(target)
